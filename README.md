@@ -5,10 +5,11 @@
 ви вчитеся. Можна обрати лекції, вказати свій розклад і порівняти його з
 готовими.
 
-🔗 **Онлайн-версія:** https://<ваш-застосунок>.streamlit.app
+🔗 **Онлайн-версія:** https://courseplanner.streamlit.app/
 
 ![Результат](screenshots/result.png)
-![Помилка](screenshots/error.png)
+![Помилка1](screenshots/error1.png)
+![Помилка2](screenshots/error2.png)
 
 ## Як користуватись
 1. У бічній панелі оберіть лекції та дату початку.
