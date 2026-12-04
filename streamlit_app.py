@@ -6,7 +6,7 @@ import streamlit as st
 import io
 
 from app.config import LECTURES_FILE, SCHEDULES_FILE, REVIEW_COEFFICIENT, REQUIRED_COLUMNS
-from app.data_loader import load_lectures, load_schedules
+from app.data_loader import load_lectures, load_schedules, find_missing_columns
 from app.exceptions import InvalidDataError, InvalidScheduleError
 from app.report import fmt, weeks_word
 from app.services import build_plan, compare_schedules, course_total_hours, lecture_total_hours
@@ -27,7 +27,7 @@ try:
     # Читаємо завантажений файл для перевірки стовпців
     content = uploaded_file.getvalue().decode("utf-8-sig")
     df_check = pd.read_csv(io.StringIO(content))
-    missing_cols = set(REQUIRED_COLUMNS) - set(df_check.columns)
+    missing_cols = find_missing_columns(df_check.columns)
     if missing_cols:
       st.error(
         f"У завантаженому CSV бракує обов'язкових стовпців: **{', '.join(missing_cols)}**. "

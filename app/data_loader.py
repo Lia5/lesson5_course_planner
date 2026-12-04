@@ -4,13 +4,17 @@
 import csv
 import math
 
-from app.config import MAX_LECTURE_HOURS, MIN_LECTURE_HOURS
+from app.config import MAX_LECTURE_HOURS, MIN_LECTURE_HOURS, REQUIRED_COLUMNS
 from app.exceptions import InvalidDataError, InvalidScheduleError
 from app.services import validate_schedule
 
 # Помилки, через які рядок пропускаємо з попередженням
 BAD_ROW_ERRORS = (ValueError, InvalidDataError, InvalidScheduleError)
 
+
+def find_missing_columns(columns, required=REQUIRED_COLUMNS):
+    """Повертає список обов'язкових стовпців, яких немає в columns (зберігає порядок)."""
+    return [c for c in required if c not in columns]
 
 def parse_number(text, label):
     """Перетворює текст на невід'ємне число або піднімає помилку з поясненням."""

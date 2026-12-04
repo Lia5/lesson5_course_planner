@@ -3,7 +3,7 @@ from datetime import date
 
 import pytest
 
-from app.data_loader import load_lectures
+from app.data_loader import load_lectures, find_missing_columns
 from app.exceptions import InvalidScheduleError
 from app.services import (
     course_total_hours,
@@ -12,6 +12,33 @@ from app.services import (
     validate_schedule,
     weeks_to_finish,
 )
+from app.report import weeks_word
+
+# декоратор
+@pytest.mark.parametrize(
+    "count, expected",
+    [
+        (1, "тиждень"),
+        (2, "тижні"),
+        (4, "тижні"),
+        (5, "тижнів"),
+        (11, "тижнів"),
+        (12, "тижнів"),
+        (14, "тижнів"),
+        (21, "тиждень"),
+        (22, "тижні"),
+        (25, "тижнів"),
+        (111, "тижнів"),
+    ],
+)
+def test_weeks_word(count, expected):
+    assert weeks_word(count) == expected
+
+def test_missing_columns_detected():
+    assert find_missing_columns(["назва", "дз_год"]) == ["тривалість_год"]
+
+def test_no_missing_columns():
+    assert find_missing_columns(["назва", "тривалість_год", "дз_год"]) == []
 
 def test_lecture_hours():
     # 2 + 2 * 1.2 + 3 = 7.4
