@@ -55,22 +55,26 @@ def parse_schedule(row):
     validate_schedule(days, hours)
     return {"name": name, "days": days, "hours": hours}
 
-
-def read_rows(path, parse_row):
-    """Читає CSV і застосовує parse_row до кожного рядка.
-    Повертає (список правильних рядків, список попереджень).
-    """
+def parse_stream(file, parse_row):
+    """Застосовує parse_row до кожного рядка вже відкритого CSV."""
     items = []
     warnings = []
-    with open(path, encoding="utf-8", newline="") as file:
-        # Рядок 1 — заголовок, тому дані починаються з рядка 2
-        for line_number, row in enumerate(csv.DictReader(file), start=2):
-            try:
-                items.append(parse_row(row))
-            except BAD_ROW_ERRORS as error:
-                warnings.append(f"Пропущено рядок {line_number}: {error}")
+    # Рядок 1 — заголовок, тому дані починаються з рядка 2
+    for line_number, row in enumerate(csv.DictReader(file), start=2):
+        try:
+            items.append(parse_row(row))
+        except BAD_ROW_ERRORS as error:
+            warnings.append(f"Пропущено рядок {line_number}: {error}")
     return items, warnings
 
+
+def read_rows(source, parse_row):
+    """Читає CSV (шлях до файлу або потік, наприклад StringIO) і застосовує parse_row."""
+    if hasattr(source, "read"):
+        return parse_stream(source, parse_row)
+    # utf-8-sig прибирає службовий знак BOM, який додає Excel
+    with open(source, encoding="utf-8-sig", newline="") as file:
+        return parse_stream(file, parse_row)
 
 def load_lectures(path):
     lectures, warnings = read_rows(path, parse_lecture)

@@ -37,7 +37,7 @@ python -m pytest -q
 ## Структура
 
 ```
-course_planner/
+lesson5_course_planner/
 ├── main.py              # точка входу: ввід користувача, виклик частин
 ├── app/
 │   ├── __init__.py      # робить app пакетом

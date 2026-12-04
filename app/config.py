@@ -18,3 +18,6 @@ MAX_LECTURE_HOURS = 2
 # Обмеження для розкладу навчання
 MAX_DAYS_PER_WEEK = 7
 MAX_HOURS_PER_DAY = 24
+
+REQUIRED_COLUMNS = {"назва", "тривалість_год", "дз_год"}
+APP_FILE = str(Path(__file__).resolve().parent.parent / "streamlit_app.py")

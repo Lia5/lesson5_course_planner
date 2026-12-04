@@ -1,5 +1,4 @@
 # Запуск з папки проєкту: python -m pytest -q
-
 from datetime import date
 
 import pytest
@@ -14,19 +13,16 @@ from app.services import (
     weeks_to_finish,
 )
 
-
 def test_lecture_hours():
     # 2 + 2 * 1.2 + 3 = 7.4
     assert lecture_total_hours(2, 3) == pytest.approx(7.4)
-
 
 def test_course_total():
     lectures = [
         {"name": "a", "duration": 1, "homework": 3},    # 5.2
         {"name": "b", "duration": 2, "homework": 3},    # 7.4
     ]
-    assert course_total_hours(lectures) == 12.6
-
+    assert course_total_hours(lectures) == pytest.approx(12.6)
 
 def test_weeks_are_rounded_up():
     assert weeks_to_finish(43, 8) == 6
@@ -36,16 +32,13 @@ def test_zero_hours_per_week():
     with pytest.raises(ZeroDivisionError):
         weeks_to_finish(43, 0)
 
-
 def test_finish_date():
     # 14 годин при 7 год/тиждень = 2 тижні = 14 днів
     assert finish_date(date(2026, 1, 1), 14, 7) == date(2026, 1, 15)
 
-
 def test_invalid_days():
     with pytest.raises(InvalidScheduleError):
         validate_schedule(8, 2)
-
 
 def test_bad_rows_are_skipped(tmp_path):
     csv_file = tmp_path / "lectures.csv"
