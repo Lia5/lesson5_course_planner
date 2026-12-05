@@ -4,8 +4,8 @@
 import math
 from datetime import timedelta
 
-from app.config import MAX_DAYS_PER_WEEK, MAX_HOURS_PER_DAY, REVIEW_COEFFICIENT
-from app.exceptions import InvalidScheduleError
+from app.config import REVIEW_COEFFICIENT
+from app.validators import validate_schedule
 
 
 def lecture_total_hours(duration, homework):
@@ -19,19 +19,6 @@ def course_total_hours(lectures):
     for lecture in lectures:
         total += lecture_total_hours(lecture["duration"], lecture["homework"])
     return round(total, 2)
-
-
-def validate_schedule(days, hours):
-    """Перевіряє розклад. Якщо він некоректний — піднімає InvalidScheduleError."""
-    if not 1 <= days <= MAX_DAYS_PER_WEEK:
-        raise InvalidScheduleError(
-            f"днів на тиждень має бути від 1 до {MAX_DAYS_PER_WEEK}, а не {days}"
-        )
-    if not 0 <= hours <= MAX_HOURS_PER_DAY:
-        raise InvalidScheduleError(
-            f"годин на день має бути від 0 до {MAX_HOURS_PER_DAY}, а не {hours:g}"
-        )
-
 
 def hours_per_week(days, hours):
     """Скільки годин на тиждень вчиться людина."""

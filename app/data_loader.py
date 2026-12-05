@@ -6,7 +6,7 @@ import math
 
 from app.config import MAX_LECTURE_HOURS, MIN_LECTURE_HOURS, REQUIRED_COLUMNS
 from app.exceptions import InvalidDataError, InvalidScheduleError
-from app.services import validate_schedule
+from app.validators import validate_schedule
 
 # Помилки, через які рядок пропускаємо з попередженням
 BAD_ROW_ERRORS = (ValueError, InvalidDataError, InvalidScheduleError)

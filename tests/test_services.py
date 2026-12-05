@@ -9,9 +9,9 @@ from app.services import (
     course_total_hours,
     finish_date,
     lecture_total_hours,
-    validate_schedule,
     weeks_to_finish,
 )
+from app.validators import validate_schedule
 from app.report import weeks_word
 
 # декоратор

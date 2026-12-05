@@ -23,6 +23,9 @@
     pip install -r requirements.txt
     streamlit run streamlit_app.py
 
+Для Windows: 
+    `.venv\Scripts\activate`
+
 Консольна версія: `python main.py` (працює без Streamlit).
 
 ## Тести (потрібен pytest):
